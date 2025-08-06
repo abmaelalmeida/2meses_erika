@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2&display=swap');
+
+body {
+  font-family: 'Baloo 2', cursive, Arial, sans-serif;
+  color: #000000;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  /* imagem de fundo */
+  background-image: url('img/fundo.jpeg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Modal Styles */
+#modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#modal {
+  background: #d9f2dcdd;
+  border-radius: 20px;
+  padding: 30px 40px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  text-align: center;
+  max-width: 320px;
+  font-weight: 600;
+  color: #000;
+}
+
+#modal h2 {
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+.btn-answer {
+  cursor: pointer;
+  background-color: #64d17e;
+  border: none;
+  padding: 12px 25px;
+  margin: 0 12px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #000000;
+  transition: background-color 0.3s ease;
+  user-select: none;
+}
+
+.btn-answer:hover {
+  background-color: #4aa95c;
+}
+
+#error-message {
+  color: #d82e2e;
+  margin-top: 18px;
+  min-height: 20px;
+  font-weight: 700;
+}
+
+/* Estilos com fundo branco semi-transparente para legibilidade */
+
+header {
+  text-align: center;
+  margin-top: 20px;
+  position: relative;
+  user-select: none;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 15px 25px;
+  border-radius: 20px;
+  max-width: 600px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #000000;
+  text-shadow: none;
+}
+
+header h1 .squirrel {
+  font-size: 2.8rem;
+  animation: bounce 2s infinite;
+}
+
+header p {
+  font-size: 1.3rem;
+  color: #000000;
+  text-shadow: none;
+  margin-top: 0;
+  user-select: text;
+}
+
+/* Carrossel atualizado */
+.slideshow-container {
+  position: relative;
+  max-width: 750px; /* aumenta largura no desktop */
+  width: 95%;
+  margin: 20px auto 10px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  background: transparent; /* sem fundo branco */
+  user-select: none;
+}
+
+.slides {
+  display: none;
+  width: 100%;
+  height: auto; /* altura automática */
+  max-height: 80vh; /* impede que fique gigante demais */
+  object-fit: contain; /* mantém foto inteira */
+  background-color: transparent; /* sem fundo branco */
+  border-radius: 20px;
+}
+
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  margin-top: -22px;
+  padding: 12px;
+  color: #000000;
+  font-weight: bold;
+  font-size: 24px;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+  background-color: #85c88d88;
+  transition: background-color 0.3s ease;
+}
+
+.prev:hover, .next:hover {
+  background-color: #85c88dcc;
+}
+
+.prev {
+  left: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+.next {
+  right: 0;
+  border-radius: 0 3px 3px 0;
+}
+
+main {
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  padding: 25px 30px;
+  margin: 20px auto 40px auto;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  color: #000000;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  white-space: pre-line;
+  user-select: text;
+  font-weight: 600;
+}
+
+footer {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #000000;
+  font-size: 0.9rem;
+  user-select: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  text-shadow: none;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 10px 20px;
+  border-radius: 20px;
+  max-width: 600px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+footer .squirrel {
+  font-size: 1.2rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Ajustes para telas menores */
+@media(max-width: 640px) {
+  main {
+    padding: 20px;
+    margin: 20px 10px 30px 10px;
+    font-size: 1rem;
+  }
+
+  .slideshow-container {
+    max-width: 100%;
+    width: 98%;
+    margin: 10px auto;
+  }
+
+  .slides {
+    max-height: 60vh; /* mantém foto proporcional no mobile */
+  }
+}
